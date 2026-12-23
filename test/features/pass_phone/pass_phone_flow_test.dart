@@ -101,6 +101,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a big group fits a small phone: the start button stays on screen and the names scroll', (tester) async {
+    await pumpApp(tester, size: const Size(360, 640));
+    await openPassPhone(tester);
+    for (var i = 1; i <= 20; i++) {
+      if (i > 1) await tapVisible(tester, find.text("I'm next"));
+      await takeTurn(tester, 'Player$i', 'Secret $i');
+    }
+    expect(find.text('Hold to start the game').hitTestable(), findsOneWidget);
+    await hold(tester, find.text('Hold to start the game'), const Duration(milliseconds: 2100));
+    expect(tester.takeException(), isNull);
+    await tapVisible(tester, find.text('Yes, start the game'));
+    expect(find.text('Give the phone to whoever reads the names out'), findsOneWidget);
+  });
+
   testWidgets('a secret name hides itself once you move to the next box', (tester) async {
     await pumpApp(tester);
     await tapVisible(tester, find.text('Pass the phone'));

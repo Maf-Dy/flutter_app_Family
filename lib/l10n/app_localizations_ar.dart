@@ -152,6 +152,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get namesPerPlayerDetail => 'أسامي أكتر = لعب أطول';
 
   @override
+  String get namesPerPlayerMemory => 'أسامي أكتر = أصعب تفتكروها';
+
+  @override
   String get fewerNames => 'أقل';
 
   @override
@@ -572,7 +575,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get modeCelebrityDetail =>
-      'كل فريق بدوره يخمّن مين من الفريق التاني كتب الاسم. واثقين؟ راهنوا بالدبل.';
+      'كل فريق بدوره يخمّن مين من الفريق التاني كتب الاسم. واثقين؟ راهنوا بالدبل. أحلى من 6 لفوق.';
 
   @override
   String get teams => 'الفرق';
@@ -786,6 +789,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get familyFamilies => 'العيلات';
+
+  @override
+  String get familyAlone => 'لسه لوحدهم';
+
+  @override
+  String get familyAloneSecret => 'لسه لوحدهم (على حد علمك)';
 
   @override
   String get familyNames => 'الأسامي';

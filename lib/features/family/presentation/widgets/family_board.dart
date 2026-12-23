@@ -19,14 +19,37 @@ class FamilyMembers extends StatelessWidget {
   final String? me;
 
   @override
+  Widget build(BuildContext context) => _PlayerChips(
+    game: game,
+    ids: [head, ...game.membersSeenBy(me, head).where((id) => id != head)],
+    head: head,
+    colors: colors,
+    me: me,
+  );
+}
+
+class _PlayerChips extends StatelessWidget {
+  const _PlayerChips({required this.game, required this.ids, required this.colors, this.head, this.asking, this.me});
+
+  final FamilyGame game;
+  final List<String> ids;
+  final FamilyColors colors;
+
+  /// Gets a crown.
+  final String? head;
+
+  /// Whose turn it is, marked with an arrow.
+  final String? asking;
+  final String? me;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final members = [head, ...game.membersSeenBy(me, head).where((id) => id != head)];
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       children: [
-        for (final id in members)
+        for (final id in ids)
           Opacity(
             opacity: game.isAway(id) ? 0.6 : 1,
             child: Chip(
@@ -34,6 +57,10 @@ class FamilyMembers extends StatelessWidget {
               label: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  if (id == asking) ...[
+                    Icon(Icons.play_arrow_rounded, size: 18, color: Theme.of(context).colorScheme.primary),
+                    const SizedBox(width: 2),
+                  ],
                   Flexible(child: Text(id == me ? l10n.youSuffix(game.nameOf(id)) : game.nameOf(id))),
                   if (id == head) ...[
                     const SizedBox(width: 4),
@@ -67,6 +94,13 @@ class FamilyBoard extends StatelessWidget {
     final l10n = context.l10n;
     final paper = context.gameColors;
     final events = game.events.reversed.take(6).toList();
+    final heads = game.familyHeadsSeenBy(me);
+    // "Omar's family: Omar" thirty times over is a wall: people alone share one block.
+    final alone = [
+      for (final head in heads)
+        if (!game.isOver && game.membersSeenBy(me, head).length < 2) head,
+    ];
+    final asking = game.isOver ? null : (game.secret ? game.headSeenBy(me, game.turnPlayer) : game.turn);
     final myHead = me == null || game.player(me!) == null ? null : game.headOf(me!);
     return Card(
       child: Padding(
@@ -75,12 +109,11 @@ class FamilyBoard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(l10n.familyFamilies, style: theme.textTheme.titleMedium),
-            for (final head in game.familyHeadsSeenBy(me)) ...[
+            for (final head in heads.where((h) => !alone.contains(h))) ...[
               const SizedBox(height: 10),
               Row(
                 children: [
-                  if ((game.secret ? head == game.headSeenBy(me, game.turnPlayer) : head == game.turn) &&
-                      !game.isOver) ...[
+                  if (head == asking) ...[
                     Icon(Icons.play_arrow_rounded, size: 20, color: theme.colorScheme.primary),
                     const SizedBox(width: 2),
                   ],
@@ -94,6 +127,15 @@ class FamilyBoard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               FamilyMembers(game: game, head: head, colors: colors, me: me),
+            ],
+            if (alone.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(
+                game.secret ? l10n.familyAloneSecret : l10n.familyAlone,
+                style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 6),
+              _PlayerChips(game: game, ids: alone, asking: asking, colors: colors, me: me),
             ],
             const SizedBox(height: 18),
             Text(l10n.familyNames, style: theme.textTheme.titleMedium),

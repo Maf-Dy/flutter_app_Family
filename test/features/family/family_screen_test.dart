@@ -105,6 +105,40 @@ void main() {
     expect(host.room.family!.turn, Player.hostId);
   }
 
+  testWidgets('a big group fits: the host still sees their own name box, and people alone share one block', (
+    tester,
+  ) async {
+    await pumpApp(tester, size: const Size(360, 800));
+    await tapVisible(tester, find.text('Host a room'));
+    await tapVisible(tester, find.text('Family online'));
+    await tapVisible(tester, find.text('Open room'));
+    for (var i = 0; i < 29; i++) {
+      host.join('f$i', 'Friend$i', ['Name $i']);
+    }
+    await tester.pumpAndSettle();
+    expect(tester.getBottomLeft(find.byType(TextField)).dy, lessThan(700), reason: 'above the long player list');
+
+    await tester.enterText(find.byType(TextField), 'Umm Kulthum');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Start reading'));
+    for (var i = 0; i < 29; i++) {
+      await tapVisible(tester, find.text('Next name'));
+    }
+    await tapVisible(tester, find.text("Let's play"));
+
+    expect(find.text('On their own'), findsOneWidget);
+    expect(find.textContaining("Friend3's family"), findsNothing);
+    // Once someone is caught, that family gets its own line.
+    final game = host.room.family!;
+    final asker = game.turn;
+    final other = game.players.firstWhere((p) => p.id != asker).id;
+    friendMove((g) => g.guess(asker, other, slipOf(other)));
+    await tester.pumpAndSettle();
+    expect(host.room.family!.familyHeads.length, 29);
+    expect(find.text('On their own'), findsOneWidget);
+  });
+
   for (final MapEntry(key: sizeName, value: size) in sizes.entries) {
     for (final direction in TextDirection.values) {
       testWidgets('the host plays a family game to the end: $sizeName, ${direction.name}', (tester) async {

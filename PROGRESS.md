@@ -112,6 +112,12 @@ Branch: `claude/dreamy-edison-kyjdky`. `flutter analyze` is clean and all 280 te
 - Kept: Secret catches (Family online only; it can't work on one phone), Rumors, Handwritten slips.
 - Drawing pad: full width and taller, Undo and Clear, a covered pad opens only from its button, and a tap without movement doesn't draw.
 
+### Group sizes (2026-12-23)
+Every mode was run to the end at several sizes. Family online: 30 browsers on the real room server, 63 asks, 67 ms median answer, all 30 saw the win. Widget runs on a 360x640 phone: Classic and Pass the phone 3/6/10/20/30, Face-off 4/6/10/20/30 (rooms and one phone).
+- Fixed: Pass the phone's "Is everyone in?" overflowed from 10 people, and its start button sank under the names; the host's own name box sat below the whole player list; 30 arrival banners queued for a minute; "X's family: X" repeated for everyone still alone.
+- "More names, longer game" only holds for Face-off; elsewhere one caught name is enough, so it now says "harder to remember".
+- Rough simulation of the table game (players recalling about 8 names): 3 people end in 2-3 asks, 6 in ~13, 10 in ~35, 20 in ~150. Best at 5-12.
+
 ### Easy for any group (2026-12-23, branch `claude/project-thread-6yg1go`)
 Every mode was played start to finish in the running app (a Linux desktop build) with friends in headless Chromium, in English and Egyptian Arabic.
 - **Family online was unplayable for a new group:** names are typed from memory, but nobody ever heard them. "Start reading" now shows the host the names one by one to read aloud (`RoundArgs.readingOnly`, `GameExit.play`), friends' phones say to listen, and then the game starts.

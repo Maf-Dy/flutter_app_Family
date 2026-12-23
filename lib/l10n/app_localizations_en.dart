@@ -152,6 +152,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get namesPerPlayerDetail => 'More names, longer game';
 
   @override
+  String get namesPerPlayerMemory => 'More names, harder to remember';
+
+  @override
   String get fewerNames => 'Fewer names';
 
   @override
@@ -567,7 +570,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeCelebrityDetail =>
-      'Teams take turns guessing who on the other team wrote each name. Sure? Bet double.';
+      'Teams take turns guessing who on the other team wrote each name. Sure? Bet double. Best with 6 or more.';
 
   @override
   String get teams => 'Teams';
@@ -779,6 +782,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get familyFamilies => 'Families';
+
+  @override
+  String get familyAlone => 'On their own';
+
+  @override
+  String get familyAloneSecret => 'On their own (or so it seems)';
 
   @override
   String get familyNames => 'The names';

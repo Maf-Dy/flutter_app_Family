@@ -19,6 +19,8 @@ class ArrivalBanners extends StatefulWidget {
 typedef _Arrival = ({String name, int joinIndex});
 
 class _ArrivalBannersState extends State<ArrivalBanners> with SingleTickerProviderStateMixin {
+  static const _maxQueued = 3;
+
   late final AnimationController _life;
   final _queue = <_Arrival>[];
   _Arrival? _current;
@@ -53,6 +55,8 @@ class _ArrivalBannersState extends State<ArrivalBanners> with SingleTickerProvid
     _lastRoom = room;
     if (arrivals.isEmpty) return;
     _queue.addAll(arrivals);
+    // A big group joining at once would keep banners coming for a minute; the list shows them all.
+    if (_queue.length > _maxQueued) _queue.removeRange(0, _queue.length - _maxQueued);
     if (_current == null) _showNext();
   }
 

@@ -22,6 +22,8 @@ class PassedScreen extends StatelessWidget {
     final start = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        // With 10 or more people the names are taller than a small phone.
+        scrollable: true,
         title: Text(l10n.passEveryoneInTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -89,6 +91,21 @@ class PassedScreen extends StatelessWidget {
                     child: Text(l10n.passImNext),
                   ),
                   const SizedBox(height: 24),
+                  if (bowl.canStart)
+                    HoldButton(
+                      label: l10n.passHoldToStart,
+                      hint: l10n.passHoldHint,
+                      color: onColor,
+                      onHeld: () => _confirmStart(context, playersIn),
+                    )
+                  else
+                    Text(
+                      l10n.passNeedMore(playersIn.length, bowl.requiredPlayers),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(color: onColor.withValues(alpha: 0.85)),
+                    ),
+                  const SizedBox(height: 16),
+                  // Last, so a big group's names never push the start button off the screen.
                   Wrap(
                     alignment: WrapAlignment.center,
                     spacing: 6,
@@ -105,20 +122,6 @@ class PassedScreen extends StatelessWidget {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  if (bowl.canStart)
-                    HoldButton(
-                      label: l10n.passHoldToStart,
-                      hint: l10n.passHoldHint,
-                      color: onColor,
-                      onHeld: () => _confirmStart(context, playersIn),
-                    )
-                  else
-                    Text(
-                      l10n.passNeedMore(playersIn.length, bowl.requiredPlayers),
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(color: onColor.withValues(alpha: 0.85)),
-                    ),
                 ],
               ),
             ),

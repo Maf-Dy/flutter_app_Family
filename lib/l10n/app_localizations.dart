@@ -368,6 +368,12 @@ abstract class AppLocalizations {
   /// **'More names, longer game'**
   String get namesPerPlayerDetail;
 
+  /// No description provided for @namesPerPlayerMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'More names, harder to remember'**
+  String get namesPerPlayerMemory;
+
   /// No description provided for @fewerNames.
   ///
   /// In en, this message translates to:
@@ -1025,7 +1031,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeCelebrityDetail.
   ///
   /// In en, this message translates to:
-  /// **'Teams take turns guessing who on the other team wrote each name. Sure? Bet double.'**
+  /// **'Teams take turns guessing who on the other team wrote each name. Sure? Bet double. Best with 6 or more.'**
   String get modeCelebrityDetail;
 
   /// No description provided for @teams.
@@ -1375,6 +1381,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Families'**
   String get familyFamilies;
+
+  /// No description provided for @familyAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'On their own'**
+  String get familyAlone;
+
+  /// No description provided for @familyAloneSecret.
+  ///
+  /// In en, this message translates to:
+  /// **'On their own (or so it seems)'**
+  String get familyAloneSecret;
 
   /// No description provided for @familyNames.
   ///

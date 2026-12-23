@@ -412,9 +412,9 @@ class _BowlSection extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        PlayersList(room: room, onRemove: context.read<RoomCubit>().removePlayer),
+        // Above the players: under a long list the host never saw it and was left out.
         if (room.hostSecretsLeft > 0 && room.isCollecting) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: 6),
           Text(
             context.l10n.secretHelp,
             style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
@@ -436,7 +436,9 @@ class _BowlSection extends StatelessWidget {
                   : context.l10n.yourSecretNameOf(room.namesPerPlayer - room.hostSecretsLeft + 1, room.namesPerPlayer),
               onSubmit: onHostSecret,
             ),
+          const SizedBox(height: 10),
         ],
+        PlayersList(room: room, onRemove: context.read<RoomCubit>().removePlayer),
       ],
     );
   }

@@ -239,7 +239,8 @@ class NamesPerPlayerCard extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                l10n.namesPerPlayerDetail,
+                // One caught name is enough to be out, so only Face-off, which plays every name, gets longer.
+                max == Room.maxFaceOffNames ? l10n.namesPerPlayerDetail : l10n.namesPerPlayerMemory,
                 style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),

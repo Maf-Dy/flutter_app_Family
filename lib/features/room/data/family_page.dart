@@ -429,12 +429,21 @@ const _script = r'''
     }
 
     var fams = $('families'); clear(fams);
+    // "Omar's family: Omar" thirty times over is a wall: people alone share one line.
+    var solo = won ? [] : st.families.filter(function(f){ return f.members.length < 2; });
     st.families.forEach(function(f){
+      if (solo.indexOf(f) >= 0) return;
       var line = el('div', 'fam-line');
       line.appendChild(el('b', '', (f.head === st.turn && !won ? '▶ ' : '') + t('familyOf', { name: nameOf(f.head) }) + ' '));
       line.appendChild(document.createTextNode(f.members.map(nameTag).join(S.sep)));
       fams.appendChild(line);
     });
+    if (solo.length) {
+      var rest = el('div', 'fam-line');
+      rest.appendChild(el('b', '', (st.secret ? S.aloneSecret : S.alone) + ': '));
+      rest.appendChild(document.createTextNode(solo.map(function(f){ return (f.head === st.turn ? '▶ ' : '') + nameTag(f.head); }).join(S.sep)));
+      fams.appendChild(rest);
+    }
     var names = $('names'); clear(names);
     // Only names already out show; remembering the rest is the game. All of them show at the end.
     show($('namesHint'), !won);
