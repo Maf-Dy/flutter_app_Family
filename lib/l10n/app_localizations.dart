@@ -2198,6 +2198,12 @@ abstract class AppLocalizations {
   /// **'Drumrolls, cheers and sad trombones'**
   String get soundEffectsDetail;
 
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
   /// No description provided for @faceOffSuspense.
   ///
   /// In en, this message translates to:

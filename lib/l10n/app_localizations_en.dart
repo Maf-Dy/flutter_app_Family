@@ -1289,6 +1289,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soundEffectsDetail => 'Drumrolls, cheers and sad trombones';
 
   @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
   String get faceOffSuspense => 'And the answer is…';
 
   @override
