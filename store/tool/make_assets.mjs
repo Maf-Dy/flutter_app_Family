@@ -207,31 +207,36 @@ const frame = (caption, arabicCaption) => `
     </g>
   </svg>
   <div style="position:absolute;top:60px;width:100%;text-align:center">
-    <div style="${display}font-size:68px;letter-spacing:-1.5px;color:${C.ink}">${caption}</div>
-    <div dir="rtl" style="${arabic}font-size:56px;color:${C.primary};margin-top:6px">${arabicCaption}</div>
+    ${caption && `<div style="${display}font-size:${arabicCaption ? 68 : 84}px;letter-spacing:-1.5px;color:${C.ink}${arabicCaption ? '' : ';margin-top:36px'}">${caption}</div>`}
+    ${arabicCaption && `<div dir="rtl" style="${arabic}font-size:${caption ? 56 : 84}px;color:${C.primary};margin-top:6px">${arabicCaption}</div>`}
   </div>
 </div>`;
-const frameCaptions = [
-  ['Drop a name in the bowl', 'ارمي اسم في الطبق'],
-  ['Friends join from their phone', 'صحابك يدخلوا من موبايلاتهم'],
-  ['Guess who wrote what', 'خمّن مين كتب إيه'],
-  ['Win as a family', 'اكسبوا كعيلة'],
-];
+// One caption per screenshot, by its file name in store/screenshots/raw/<language>/.
+const frameCaptions = {
+  '1_home': ['Who wrote what?', 'مين كتب إيه؟'],
+  '2_lobby': ['Friends scan and join', 'صحابك يعملوا سكان ويدخلوا'],
+  '3_read': ['Read the names out loud', 'اقرا الأسامي بصوت عالي'],
+  '4_table': ['Remember and guess', 'افتكر الأسامي وخمّن'],
+  '5_family': ['Everyone on their phone', 'كل واحد من موبايله'],
+  '6_pass': ['One phone is enough', 'موبايل واحد يكفّي'],
+  '7_faceoff': ['Or go team vs team', 'أو فريق قصاد فريق'],
+  '8_win': ['Awards of the night', 'جوايز القعدة'],
+};
 await renderHtml(path.join(storeDir, 'screenshot_frame_template_1080x1920.png'), 1080, 1920,
-  frame(frameCaptions[0][0], frameCaptions[0][1]), { transparent: true });
+  frame(...frameCaptions['1_home']), { transparent: true });
 
-// Frame any real screenshots found in store/screenshots/raw/ (sorted by name).
-const rawDir = path.join(storeDir, 'screenshots/raw');
-if (fs.existsSync(rawDir)) {
-  const shots = fs.readdirSync(rawDir).filter((f) => /\.(png|jpe?g)$/i.test(f)).sort();
-  for (const [i, f] of shots.entries()) {
-    const [en, ar] = frameCaptions[i % frameCaptions.length];
-    const data = fs.readFileSync(path.join(rawDir, f)).toString('base64');
-    const mime = f.toLowerCase().endsWith('png') ? 'image/png' : 'image/jpeg';
-    await renderHtml(path.join(storeDir, `screenshots/phone_${i + 1}.png`), 1080, 1920, `
+// Frame the app screenshots (flutter test store/tool/screenshots_test.dart writes them).
+for (const [lang, index] of [['en', 0], ['ar', 1]]) {
+  const rawDir = path.join(storeDir, 'screenshots/raw', lang);
+  if (!fs.existsSync(rawDir)) continue;
+  for (const [name, captions] of Object.entries(frameCaptions)) {
+    const file = path.join(rawDir, `${name}.png`);
+    if (!fs.existsSync(file)) continue;
+    const data = fs.readFileSync(file).toString('base64');
+    await renderHtml(path.join(storeDir, `screenshots/${lang}/phone_${name}.png`), 1080, 1920, `
       <div style="position:relative;width:1080px;height:1920px">
-        <img src="data:${mime};base64,${data}" style="position:absolute;left:90px;top:330px;width:900px;height:1600px;object-fit:cover;object-position:top">
-        <div style="position:absolute;left:0;top:0">${frame(en, ar)}</div>
+        <img src="data:image/png;base64,${data}" style="position:absolute;left:90px;top:330px;width:900px;height:1600px;object-fit:cover;object-position:top">
+        <div style="position:absolute;left:0;top:0">${frame(index === 0 ? captions[0] : '', index === 1 ? captions[1] : '')}</div>
       </div>`);
   }
 }

@@ -1,6 +1,6 @@
 # Progress: expansion work
 
-Branch: `claude/dreamy-edison-kyjdky`. `flutter analyze` is clean and all 280 tests pass on this commit.
+Branch: `claude/dreamy-edison-kyjdky`. `flutter analyze` is clean and all 282 tests pass on this commit.
 
 ## Done
 
@@ -193,7 +193,7 @@ Every mode was played start to finish in the running app (a Linux desktop build)
 2. **On a real device:** "Join a game" on a second phone, on home Wi-Fi and on the app's hotspot, including scanning both codes; and "Create hotspot" staying on. The Kotlin changes (multicast lock, hotspot stop, Wi-Fi settings) were not compiled in the cloud session.
 3. **On a real device:** a Pass the phone round with 3+ people; check that Android blocks a screenshot on the typing screen (the Kotlin change was not compiled in the cloud).
 4. **Release (reviewed 2026-12-23):** the game is already on Google Play (1.1, Sep 2023), so 2.0 goes out as an update. Settings now links the privacy policy, which Google wants in the app. Draft store text, console answers and a new privacy policy are in `store/listing.md` and `store/privacy-policy.md`.
-5. **Store listing:** take 2 to 8 real phone screenshots and frame them (see `store/README.md`). Check the new icon on a real launcher.
+5. **Store listing:** text and 8 screenshots per language are ready (`store/README.md`). Re-run both scripts if the screens change. Check the new icon on a real launcher.
 
 ## Deferred by you
 - Free vs paid: Mafdy wants to decide this now that the ideas are built.

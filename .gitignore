@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Unframed store screenshots: flutter test store/tool/screenshots_test.dart
+/store/screenshots/raw/

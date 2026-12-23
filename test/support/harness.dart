@@ -43,6 +43,7 @@ Widget testApp({
   Locale locale = const Locale('en'),
   TextDirection? direction,
   bool dark = false,
+  ThemeData? theme,
   bool reducedMotion = true,
   GlobalKey? boundaryKey,
 }) {
@@ -65,7 +66,7 @@ Widget testApp({
         ),
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.light(),
+          theme: theme ?? AppTheme.light(),
           darkTheme: AppTheme.dark(),
           themeMode: dark ? ThemeMode.dark : ThemeMode.light,
           locale: locale,
