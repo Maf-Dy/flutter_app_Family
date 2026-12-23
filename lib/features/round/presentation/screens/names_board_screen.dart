@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/motion/motion.dart';
 import '../state/round_cubit.dart';
 import '../widgets/paper_slip.dart';
+import '../widgets/table_rules_card.dart';
 import '../../../../core/l10n/l10n.dart';
 
 /// The phone goes down on the table here, the slips folded so nobody can read
@@ -47,6 +48,24 @@ class _NamesBoardScreenState extends State<NamesBoardScreen> with SingleTickerPr
     super.dispose();
   }
 
+  /// One stray tap would show every name and end the game, so it asks first.
+  Future<void> _confirmReveal(BuildContext context) async {
+    final cubit = context.read<RoundCubit>();
+    final l10n = context.l10n;
+    final over = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.revealConfirmTitle),
+        content: Text(l10n.revealConfirmBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.revealConfirmNo)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.revealConfirmYes)),
+        ],
+      ),
+    );
+    if ((over ?? false) && !cubit.isClosed) cubit.openReveal();
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = context.watch<RoundCubit>().state;
@@ -60,13 +79,6 @@ class _NamesBoardScreenState extends State<NamesBoardScreen> with SingleTickerPr
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Text(
-                context.l10n.boardHintHidden,
-                style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-              ),
-            ),
             Expanded(
               child: LayoutBuilder(
                 builder: (context, constraints) {
@@ -75,26 +87,39 @@ class _NamesBoardScreenState extends State<NamesBoardScreen> with SingleTickerPr
                   final width = (constraints.maxWidth - 32 - gap * (columns - 1)) / columns;
                   return SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                    child: Wrap(
-                      spacing: gap,
-                      runSpacing: gap + 4,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        for (final (i, _) in state.slips.indexed)
-                          SizedBox(
-                            width: width,
-                            child: _SettleIn(
-                              animation: CurvedAnimation(
-                                parent: _settle,
-                                curve: Interval(
-                                  (_stagger.inMilliseconds * math.min(i, 20)) / total,
-                                  ((_stagger.inMilliseconds * math.min(i, 20)) + Motion.settle.inMilliseconds) / total,
-                                  curve: Motion.spring,
+                        TableRulesCard(starter: state.starter),
+                        const SizedBox(height: 16),
+                        Text(
+                          context.l10n.boardHintHidden,
+                          style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                        ),
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: gap,
+                          runSpacing: gap + 4,
+                          children: [
+                            for (final (i, _) in state.slips.indexed)
+                              SizedBox(
+                                width: width,
+                                child: _SettleIn(
+                                  animation: CurvedAnimation(
+                                    parent: _settle,
+                                    curve: Interval(
+                                      (_stagger.inMilliseconds * math.min(i, 20)) / total,
+                                      ((_stagger.inMilliseconds * math.min(i, 20)) + Motion.settle.inMilliseconds) /
+                                          total,
+                                      curve: Motion.spring,
+                                    ),
+                                  ),
+                                  // Folded: playing from memory is the game, so the names stay hidden until "Who wrote what?".
+                                  child: PaperSlip(text: '?', tiltDegrees: slipTilt(i)),
                                 ),
                               ),
-                              // Folded: playing from memory is the game, so the names stay hidden until "Who wrote what?".
-                              child: PaperSlip(text: '?', tiltDegrees: slipTilt(i)),
-                            ),
-                          ),
+                          ],
+                        ),
                       ],
                     ),
                   );
@@ -112,7 +137,10 @@ class _NamesBoardScreenState extends State<NamesBoardScreen> with SingleTickerPr
                   const SizedBox(width: 10),
                   Expanded(
                     flex: 3,
-                    child: FilledButton(onPressed: cubit.openReveal, child: Text(context.l10n.whoWroteWhat)),
+                    child: FilledButton(
+                      onPressed: () => _confirmReveal(context),
+                      child: Text(context.l10n.whoWroteWhat),
+                    ),
                   ),
                 ],
               ),

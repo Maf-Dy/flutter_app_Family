@@ -15,7 +15,7 @@ abstract final class JoinPage {
   /// The room code and name count are in it too, so a page left open from an
   /// earlier room on the same address reloads instead of sending names to this one.
   static String versionFor(Room room, Player? player) =>
-      '${room.code.toLowerCase()}-${room.namesPerPlayer}-${room.phase.name}-${room.round}-${player?.hasSubmitted ?? false}';
+      '${room.code.toLowerCase()}-${room.namesPerPlayer}-${room.phase.name}-${room.round}-${player?.hasSubmitted ?? false}${room.family == null ? '' : '-play'}';
 
   static String form(
     Room room,
@@ -61,6 +61,7 @@ abstract final class JoinPage {
       <div>
         <span class="label">${_esc(s.categoryLabel)}</span>
         <h1>${_esc(s.category(room.category))}</h1>
+        <p class="help">${_esc(s.secretHelp)}</p>
         ${isNewRound ? '<p class="note">${_esc(s.newRound(room.namesPerPlayer))}</p>' : ''}
       </div>
       ${error == null ? '' : '<p class="error" role="alert">${_esc(room.handwritten && error == SubmissionError.missingSecret ? s.inkMissing(room.namesPerPlayer) : s.error(error, room.namesPerPlayer))}</p>'}
@@ -105,7 +106,7 @@ abstract final class JoinPage {
       <div class="drop" aria-hidden="true"><span class="fly"></span><span class="bowl"></span><span class="check">✓</span></div>
       <h1>${_esc(s.youreIn)}</h1>
       ${player.team == null ? '' : '<p class="team-badge" style="--c:var(--p${player.team})">${_esc(s.teamName(player.team!))}</p>'}
-      <p class="muted">${s.inTheBowl(player.secrets.length, '<span id="count">${room.slipCount}</span>')}</p>
+      <p class="muted">${s.inTheBowl(player.secrets.length, '<span id="count">${room.slipCount}</span>')} ${_esc(room.mode == GameMode.celebrity ? s.waitForTeams : s.waitForReading)}</p>
       <a class="ghost" href="/?edit=1">${_esc(s.changeMine(player.secrets.length))}</a>
     </div>
     ${_confetti()}''',
@@ -115,7 +116,9 @@ abstract final class JoinPage {
     final isIn = player?.hasSubmitted ?? false;
     final race = room.mode == GameMode.celebrity;
     final title = race ? s.raceOn : (isIn ? s.lookUp : s.readingStarted);
-    final detail = race ? (isIn ? s.raceWatch : s.missedRound) : (isIn ? s.yoursIsIn : s.missedRound);
+    final detail = race
+        ? (isIn ? s.raceWatch : s.missedRound)
+        : (isIn ? (room.mode == GameMode.family ? s.rememberNames : s.yoursIsIn) : s.missedRound);
     return _layout(
       room: room,
       s: s,

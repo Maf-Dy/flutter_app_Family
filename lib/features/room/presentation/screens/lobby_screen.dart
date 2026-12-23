@@ -124,7 +124,7 @@ class LobbyScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: _StartButton(
-              label: room.mode == GameMode.classic ? context.l10n.startReading : context.l10n.letsPlay,
+              label: room.mode == GameMode.celebrity ? context.l10n.letsPlay : context.l10n.startReading,
               onPressed: room.canStart ? () => _startReading(context) : null,
             ),
           ),
@@ -222,6 +222,12 @@ class LobbyScreen extends StatelessWidget {
     final cubit = context.read<RoomCubit>();
     final room = cubit.state.room;
     if (room == null) return;
+    if (!(room.host?.hasSubmitted ?? false) || room.hostSecretsLeft > 0) {
+      if (!await _confirmWithoutHost(context) || !context.mounted) return;
+    }
+    // Names are guessed from memory, so the family game starts with everyone hearing them.
+    if (room.mode == GameMode.family && !await _readNamesOut(context, cubit, room)) return;
+    if (!context.mounted) return;
     final (String route, Object args)? start = switch (room.mode) {
       GameMode.family => switch (cubit.startFamily()) {
         final table? => (
@@ -276,9 +282,45 @@ class LobbyScreen extends StatelessWidget {
         cubit.nextRound();
       case GameExit.endGame:
         Navigator.of(context).pop();
-      case null:
+      case GameExit.play || null:
         cubit.reopen();
     }
+  }
+
+  /// Shows the names one by one for the host to read aloud. False when the host left before the end.
+  Future<bool> _readNamesOut(BuildContext context, RoomCubit cubit, Room room) async {
+    final slips = cubit.startReading();
+    if (slips == null) return false;
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    final exit = await Navigator.of(context).pushNamed<GameExit>(
+      AppRoutes.round,
+      arguments: RoundArgs(
+        category: room.category,
+        slips: slips,
+        players: [for (final p in room.players) p.id],
+        readingOnly: true,
+      ),
+    );
+    if (exit == GameExit.play) return true;
+    if (context.mounted) cubit.reopen();
+    return false;
+  }
+
+  /// The host's own names are easy to forget while friends join, and nobody can add names later.
+  Future<bool> _confirmWithoutHost(BuildContext context) async {
+    final l10n = context.l10n;
+    final start = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.startWithoutYouTitle),
+        content: Text(l10n.startWithoutYouBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.startWithoutYou)),
+          FilledButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.addMyName)),
+        ],
+      ),
+    );
+    return start ?? false;
   }
 }
 
@@ -373,6 +415,11 @@ class _BowlSection extends StatelessWidget {
         PlayersList(room: room, onRemove: context.read<RoomCubit>().removePlayer),
         if (room.hostSecretsLeft > 0 && room.isCollecting) ...[
           const SizedBox(height: 14),
+          Text(
+            context.l10n.secretHelp,
+            style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 8),
           if (room.handwritten)
             HostInkField(
               // A fresh, empty pad for each name.

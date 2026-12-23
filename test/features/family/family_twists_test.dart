@@ -34,6 +34,15 @@ void main() {
 
   int slip(FamilyGame game, String text) => game.slips.firstWhere((s) => s.text == text).id;
 
+  test('with secret catches, your own names stay off your screen until you are caught', () {
+    var game = start(const FamilyTwists(secretCatches: true));
+    expect(game.writerShownTo('b', slip(game, 'Fairuz')), isFalse, reason: 'the person beside you could read it');
+    game = game.guess('a', 'b', slip(game, 'Fairuz'));
+    expect(game.writerShownTo('a', slip(game, 'Fairuz')), isTrue);
+    expect(game.writerShownTo('b', slip(game, 'Fairuz')), isTrue);
+    expect(game.writerShownTo('c', slip(game, 'Fairuz')), isFalse);
+  });
+
   group('فكّك مني', () {
     const twists = FamilyTwists(letMeGo: true);
 

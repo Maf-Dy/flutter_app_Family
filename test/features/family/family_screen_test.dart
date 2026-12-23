@@ -60,8 +60,19 @@ void main() {
 
   int slipOf(String writer) => host.room.family!.slips.firstWhere((s) => s.writerId == writer).id;
 
+  /// The host reads the three names out before anyone has to guess them from memory.
+  Future<void> startAndRead(WidgetTester tester, {bool hostPlays = true}) async {
+    await tapVisible(tester, find.text('Start reading'));
+    if (!hostPlays) await tapVisible(tester, find.text('Start without me'));
+    expect(find.text('Read aloud'), findsOneWidget);
+    expect(host.room.family, isNull, reason: 'nobody can guess before the names are read');
+    await tapVisible(tester, find.text('Next name'));
+    await tapVisible(tester, find.text('Next name'));
+    await tapVisible(tester, find.text("Let's play"));
+  }
+
   /// New room in family mode, two friends and the host's own name in, then play.
-  Future<void> openFamilyRoom(WidgetTester tester, {bool hostPlays = true}) async {
+  Future<void> openFamilyRoom(WidgetTester tester, {bool hostPlays = true, bool stopAtLobby = false}) async {
     await tapVisible(tester, find.text('Host a room'));
     await tapVisible(tester, find.text('Family online'));
     expect(find.text('Family chat'), findsNothing, reason: 'families back ideas instead of chatting');
@@ -77,7 +88,8 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
     }
-    await tapVisible(tester, find.text("Let's play"));
+    if (stopAtLobby) return;
+    await startAndRead(tester, hostPlays: hostPlays);
     expect(host.room.family, isNotNull);
   }
 
@@ -164,6 +176,31 @@ void main() {
     expect(host.room.slipCount, 3, reason: 'the names stay in the bowl');
   });
 
+  testWidgets('leaving the reading goes back to the lobby with the names kept', (tester) async {
+    await pumpApp(tester, size: sizes['portrait']!);
+    await openFamilyRoom(tester, stopAtLobby: true);
+    await tapVisible(tester, find.text('Start reading'));
+    expect(host.room.isCollecting, isFalse);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Leave'));
+    expect(find.text('3 in the bowl'), findsOneWidget);
+    expect(host.room.isCollecting, isTrue);
+    expect(host.room.family, isNull);
+  });
+
+  testWidgets('alone and waiting, the host sees no pickers, only what to do', (tester) async {
+    await pumpApp(tester, size: sizes['portrait']!);
+    await openFamilyRoom(tester);
+    await handTurnToHost(tester);
+    expect(find.textContaining('type a name you heard'), findsOneWidget);
+    friendMove((g) => g.guess(Player.hostId, 'a', slipOf('b')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Wait for your turn'), findsOneWidget);
+    expect(find.text('Suggest to the family'), findsNothing);
+    expect(find.text('Family ideas'), findsNothing);
+  });
+
   testWidgets('a member suggests instead of asking, and there is no chat', (tester) async {
     await pumpApp(tester, size: sizes['portrait']!);
     await tapVisible(tester, find.text('Host a room'));
@@ -178,7 +215,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Umm Kulthum');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text("Let's play"));
+    await startAndRead(tester);
 
     // Omar catches the host, so the host is a member of Omar's family.
     var game = host.room.family!;
@@ -219,6 +256,9 @@ void main() {
       await tester.enterText(find.byType(TextField), 'أم كلثوم');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
+      await tapVisible(tester, find.text('يلا نقرا'));
+      await tapVisible(tester, find.text('اللي بعده'));
+      await tapVisible(tester, find.text('اللي بعده'));
       await tapVisible(tester, find.text('يلا بينا'));
       await handTurnToHost(tester);
       expect(find.textContaining('دور عيلتك!'), findsOneWidget);

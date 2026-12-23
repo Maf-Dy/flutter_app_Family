@@ -35,7 +35,11 @@ class _PickScreenState extends State<PickScreen> {
         automaticallyImplyLeading: false,
         backgroundColor: color,
         foregroundColor: onColor,
-        title: Text(l10n.teamTurn(teamName(l10n, game.team))),
+        title: Text(
+          l10n.teamTurn(teamName(l10n, game.team)),
+          // The theme's title color is for a plain bar and all but disappears on a team's.
+          style: theme.appBarTheme.titleTextStyle?.copyWith(color: onColor),
+        ),
       ),
       body: SafeArea(
         // Not a lazy list: the players to pick stay built below the slip, even on a short landscape screen.

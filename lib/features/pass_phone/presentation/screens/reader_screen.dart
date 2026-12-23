@@ -28,7 +28,7 @@ class ReaderScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Bowl(width: 140),
+                  const Bowl(width: 140, onColor: true),
                   const SizedBox(height: 12),
                   Text(
                     l10n.inTheBowl(count),

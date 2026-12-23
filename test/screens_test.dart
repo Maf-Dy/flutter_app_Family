@@ -94,7 +94,12 @@ void main() {
         // Names on the table
         expect(find.text('Names on the table'), findsOneWidget);
         expect(find.text('Lionel Messi'), findsNothing, reason: 'the slips lie folded: the game is played from memory');
+        expect(find.textContaining(' starts!'), findsOneWidget);
         await tapVisible(tester, find.text('Who wrote what?'));
+        await tapVisible(tester, find.text('Not yet'));
+        expect(find.text('Names on the table'), findsOneWidget, reason: 'a stray tap must not end the game');
+        await tapVisible(tester, find.text('Who wrote what?'));
+        await tapVisible(tester, find.text('Yes, show them'));
 
         // Who wrote what
         expect(find.text('Nour'), findsNothing);
@@ -199,6 +204,8 @@ void main() {
     expect(find.textContaining('name is in'), findsNothing, reason: 'every banner has come and gone');
 
     await tester.tap(find.text('Start reading'));
+    await frames(10);
+    await tester.tap(find.text('Start without me'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Shuffling 3 names…'), findsOneWidget);
@@ -208,6 +215,7 @@ void main() {
     await tapAndRun('Next name');
     await tapAndRun('Done reading');
     await tapAndRun('Who wrote what?');
+    await tapAndRun('Yes, show them');
     await tapAndRun('Reveal all');
     await frames(40);
     expect(find.text('That\'s all of them!'), findsOneWidget);
@@ -238,6 +246,8 @@ void main() {
       ..join('c', 'Yara', ['Adele']);
     await frames(120);
     await tester.tap(find.text('Start reading'));
+    await frames(10);
+    await tester.tap(find.text('Start without me'));
     // Wait out the page transition (it ignores taps), but not the shuffle itself.
     await frames(10);
     expect(find.text('Shuffling 3 names…'), findsOneWidget);
@@ -288,6 +298,7 @@ void main() {
       }
       await tapVisible(tester, find.text('خلصنا قراية'));
       await tapVisible(tester, find.text('مين كتب إيه؟'));
+      await tapVisible(tester, find.text('أيوه، ورّينا'));
       await tapVisible(tester, find.text('افضح الكل'));
       expect(find.text('دور جديد، نفس القعدة'), findsOneWidget);
     });
@@ -308,6 +319,9 @@ void main() {
           ..join('d', 'Sami', ['Mr. Bean', 'Adel Imam', 'Chaplin']);
         await tester.pumpAndSettle();
         await tapVisible(tester, find.text("Let's play"));
+        // The host put no names in: easy to forget while friends join, so the lobby asks.
+        expect(find.text('Play without you?'), findsOneWidget);
+        await tapVisible(tester, find.text('Start without me'));
 
         // Teams: moving Omar leaves his team with one player, so the game can't start; moving him back fixes it.
         expect(find.text('Purple team'), findsOneWidget);

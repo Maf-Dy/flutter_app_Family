@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import '../../room/domain/room.dart';
+import 'name_match.dart';
 
 /// Someone playing, with the name friends know them by.
 @immutable
@@ -415,20 +416,24 @@ final class FamilyGame {
   bool get handwritten => slips.any((s) => s.ink != null);
 
   /// The slip a name typed from memory means, for the family headed by [head]:
-  /// a name still open to that family that reads the same as [text]. When
+  /// a name still open to that family that is close to [text], since it was only
+  /// heard, never seen (see [closestName]). When
   /// [targetId] wrote one of them, that one; with no [head], any name not out yet.
   /// Null when no such name is left.
   int? slipNamed(String text, {String? head, String? targetId}) {
-    final key = Room.matchKey(text);
-    if (key.isEmpty) return null;
     final open = [
       for (final s in slips)
-        if (s.text.isNotEmpty &&
-            Room.matchKey(s.text) == key &&
-            (head == null ? !revealed.contains(s.id) : !knowsWriter(head, s.id)))
-          s,
+        if (s.text.isNotEmpty && (head == null ? !revealed.contains(s.id) : !knowsWriter(head, s.id))) s,
     ];
-    if (open.isEmpty) return null;
+    final typed = Room.matchKey(text);
+    // A name that is already out was meant exactly; don't bend it into another one.
+    if (!open.any((s) => Room.matchKey(s.text) == typed) && slips.any((s) => Room.matchKey(s.text) == typed)) {
+      return null;
+    }
+    final meant = closestName(text, [for (final s in open) s.text]);
+    if (meant == null) return null;
+    final key = Room.matchKey(open[meant].text);
+    open.retainWhere((s) => Room.matchKey(s.text) == key);
     return (open.where((s) => s.writerId == targetId).firstOrNull ?? open.first).id;
   }
 
@@ -634,7 +639,9 @@ final class FamilyGame {
   /// Whether [viewerId] sees who wrote slip [slipId] on the board.
   bool writerShownTo(String? viewerId, int slipId) {
     if (!secret || isOver) return revealed.contains(slipId);
-    return viewerId != null && player(viewerId) != null && knowsWriter(headOf(viewerId), slipId);
+    if (viewerId == null || player(viewerId) == null || !knowsWriter(headOf(viewerId), slipId)) return false;
+    // Your own name stays off your screen until you're caught: whoever sits next to you could read it.
+    return slip(slipId)?.writerId != viewerId || revealed.contains(slipId);
   }
 
   /// The families as [viewerId] sees them, by head in join order. With secret

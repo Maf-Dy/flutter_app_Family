@@ -34,6 +34,10 @@ sealed class JoinStrings {
   String get youreIn;
   String inTheBowl(int slips, String countHtml);
   String changeMine(int slips);
+  String get secretHelp;
+  String get waitForReading;
+  String get waitForTeams;
+  String get rememberNames;
   String get lookUp;
   String get readingStarted;
   String get yoursIsIn;
@@ -115,8 +119,16 @@ final class EnglishJoinStrings extends JoinStrings {
   String get youreIn => 'You’re in';
   @override
   String inTheBowl(int slips, String countHtml) =>
-      'Your ${slips == 1 ? 'slip is' : 'slips are'} in the bowl. Names in the bowl so far: $countHtml. '
-      'Listen for the host to read them out.';
+      'Your ${slips == 1 ? 'slip is' : 'slips are'} in the bowl. Names in the bowl so far: $countHtml.';
+  @override
+  String get secretHelp => 'Secretly write any name that fits. Then don’t get caught!';
+  @override
+  String get waitForReading => 'Listen for the host to read them out.';
+  @override
+  String get waitForTeams => 'Next, the teams gather round the host’s phone.';
+  @override
+  String get rememberNames =>
+      'Listen and remember the names! When the reading ends, you guess who wrote them on this phone.';
   @override
   String changeMine(int slips) => 'Change my ${slips == 1 ? 'name' : 'names'}';
   @override
@@ -234,7 +246,12 @@ final class EnglishJoinStrings extends JoinStrings {
     'rumorSpread': 'Spread a rumor',
     'rumorHint': 'Once a game, and nobody knows it was you. True or a total lie.',
     'rumorSend': 'Spread it',
-    'err_unknownName': 'No name like that is left. Check the spelling.',
+    'err_unknownName': 'Can’t find that name in play. Try the full name, as it was read out.',
+    'howYourTurn':
+        'Pick a person and type a name you heard. Right: they join your family and you ask again. Wrong: it’s their family’s turn.',
+    'howSecretTurn':
+        'Pick a person and type a name you heard. Right: they join your family in secret. Either way, the next player asks.',
+    'howWait': 'Wait for your turn, and listen to who asks whom!',
     'nameHint': 'Type the name you remember',
     'namesHidden': 'Play from memory! Names show here once they are out.',
     'familySize': 'A family of {count}',
@@ -313,8 +330,15 @@ final class ArabicJoinStrings extends JoinStrings {
   String get youreIn => 'دخلت يا معلم';
   @override
   String inTheBowl(int slips, String countHtml) =>
-      '${slips == 1 ? 'ورقتك' : 'ورقك'} في الطبق. عدد الأسامي لحد دلوقتي: $countHtml. '
-      'ركز بقى وصاحب القعدة بيقرا.';
+      '${slips == 1 ? 'ورقتك' : 'ورقك'} في الطبق. عدد الأسامي لحد دلوقتي: $countHtml.';
+  @override
+  String get secretHelp => 'اكتب في السر أي اسم ينفع. وبعدها متخليش حد يقفشك!';
+  @override
+  String get waitForReading => 'ركز بقى وصاحب القعدة بيقرا.';
+  @override
+  String get waitForTeams => 'بعد كده الفرق هتتلم حوالين موبايل صاحب القعدة.';
+  @override
+  String get rememberNames => 'اسمع واحفظ الأسامي! أول ما القراية تخلص هتخمّن مين كتبها من الموبايل ده.';
   @override
   String changeMine(int slips) => slips == 1 ? 'غيّر اسمي' : 'غيّر أسامي';
   @override
@@ -432,7 +456,10 @@ final class ArabicJoinStrings extends JoinStrings {
     'rumorSpread': 'اطلق إشاعة',
     'rumorHint': 'مرة واحدة في اللعبة، ومحدش هيعرف إنها منك. صح أو كدب في كدب.',
     'rumorSend': 'اطلقها',
-    'err_unknownName': 'مفيش اسم زي ده لسه في اللعبة. راجع الكتابة.',
+    'err_unknownName': 'مش لاقيين الاسم ده في اللعبة. جرّب الاسم كامل زي ما اتقرا.',
+    'howYourTurn': 'اختار شخص واكتب اسم سمعته. لو صح ينضم لعيلتك وتسأل تاني. لو غلط الدور يروح لعيلته.',
+    'howSecretTurn': 'اختار شخص واكتب اسم سمعته. لو صح ينضم لعيلتك في السر. وفي كل الأحوال الدور على اللي بعدك.',
+    'howWait': 'استنى دورك، وركّز مين بيسأل مين!',
     'nameHint': 'اكتب الاسم اللي فاكره',
     'namesHidden': 'العب من دماغك! الاسم بيظهر هنا بس لما يتكشف.',
     'familySize': 'عيلة من {count}',

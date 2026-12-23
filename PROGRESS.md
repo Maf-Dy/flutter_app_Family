@@ -1,6 +1,6 @@
 # Progress: expansion work
 
-Branch: `claude/dreamy-edison-kyjdky`. `flutter analyze` is clean and all 210 tests pass on this commit.
+Branch: `claude/dreamy-edison-kyjdky`. `flutter analyze` is clean and all 279 tests pass on this commit.
 
 ## Done
 
@@ -111,6 +111,17 @@ Branch: `claude/dreamy-edison-kyjdky`. `flutter analyze` is clean and all 210 te
 - Dropped Wanted too (a right guess already lets you keep guessing).
 - Kept: Secret catches (Family online only; it can't work on one phone), Rumors, Handwritten slips.
 - Drawing pad: full width and taller, Undo and Clear, a covered pad opens only from its button, and a tap without movement doesn't draw.
+
+### Easy for any group (2026-12-23, branch `claude/project-thread-6yg1go`)
+Every mode was played start to finish in the running app (a Linux desktop build) with friends in headless Chromium, in English and Egyptian Arabic.
+- **Family online was unplayable for a new group:** names are typed from memory, but nobody ever heard them. "Start reading" now shows the host the names one by one to read aloud (`RoundArgs.readingOnly`, `GameExit.play`), friends' phones say to listen, and then the game starts.
+- **Typed names are forgiving** (`name_match.dart`): small misspellings, the other alphabet (Salah / صلاح) and part of a name, only when exactly one name fits.
+- **Classic and Pass the phone:** after the reading, the table screen says who starts (random) and how to play. "Who wrote what?" asks "Is the game over?" first.
+- **Lobby:** starting without the host's own names asks "Play without you?".
+- **Family online:** one line says what to do on your turn; someone alone and waiting no longer sees "Suggest to the family". With Secret catches your own name stays off your screen until you're caught.
+- **Copy:** How to play matches the two-winners rule; the join page says what to write, and no longer promises a reading in Face-off; the Arabic hold button no longer reads as "press many times".
+- **Looks:** team name readable on the Face-off bar; the bowl no longer vanishes on purple hand-off screens.
+- **Not checked:** a real phone, sounds, and handwritten slips beyond the automated tests.
 
 ### Family online back to the table's rules (2026-09-29, Mafdy's review)
 - Anyone outside your family can be asked, caught people included; the app no longer narrows the list.

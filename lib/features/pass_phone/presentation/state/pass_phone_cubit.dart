@@ -189,7 +189,7 @@ class PassPhoneCubit extends Cubit<PassPhoneState> {
     switch (exit) {
       case GameExit.newRound:
         emit(state.copyWith(stage: PassStage.typing, bowl: bowl.nextRound()));
-      case GameExit.endGame:
+      case GameExit.endGame || GameExit.play:
         break;
       case null:
         emit(state.copyWith(stage: PassStage.passed));

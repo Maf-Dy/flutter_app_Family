@@ -16,10 +16,10 @@
   "hostRoom": "Host a room",
   "hostRoomDetail": "Friends join from their phone's browser. No app, no internet needed.",
   "howToPlay": "How to play",
-  "howToPlayStep1": "Everyone scans the QR code and secretly writes a name from the category.",
-  "howToPlayStep2": "The host reads all the names aloud, once or twice.",
-  "howToPlayStep3": "Put the phone down. Take turns asking someone \"Did you write …?\" Guess right and they join your family. The last family standing wins.",
-  "howToPlayStep4": "Afterwards, tap \"Who wrote what?\" to see them all.",
+  "howToPlayStep1": "Everyone secretly writes a name that fits the category, on their own phone or on one phone passed around.",
+  "howToPlayStep2": "One person reads all the names aloud, once or twice. Remember them!",
+  "howToPlayStep3": "Take turns asking anyone: “Did you write …?” Right: they join your family and you ask again. Wrong: it’s their turn to ask.",
+  "howToPlayStep4": "The biggest family wins, and so does the last person nobody caught. Then see who wrote what!",
   "gotIt": "Got it",
   "settings": "Settings",
   "yourName": "Your name",
@@ -303,7 +303,7 @@
   },
   "gameMode": "Game",
   "modeClassic": "Classic",
-  "modeClassicDetail": "Read the names aloud, then play at the table.",
+  "modeClassicDetail": "Read the names aloud, put the phone down, and ask each other face to face.",
   "modeCelebrity": "Face-off",
   "modeCelebrityDetail": "Teams take turns guessing who on the other team wrote each name. Sure? Bet double.",
   "teams": "Teams",
@@ -375,7 +375,7 @@
   "fewerTeams": "Fewer teams",
   "moreTeams": "More teams",
   "modeFamily": "Family online",
-  "modeFamilyDetail": "The classic game on everyone's phone: guess who wrote what, and your family grows.",
+  "modeFamilyDetail": "Hear the names read aloud, then everyone guesses on their own phone and families grow.",
   "familyChatSwitch": "Family chat",
   "familyChatOn": "Each family gets a private chat to plot in.",
   "familyChatOff": "No chat: families whisper at the table.",
@@ -850,7 +850,7 @@
   "inkReveal": "Tap to write",
   "handwrittenName": "A handwritten name",
   "inkMissing": "Write every name on its slip first.",
-  "familyErrorUnknownName": "No name like that is left. Check the spelling.",
+  "familyErrorUnknownName": "Can't find that name in play. Try the full name, as it was read out.",
   "familyNameHint": "Type the name you remember",
   "familyLastUnknown": "👑 {name} was never caught",
   "familyWinnersSize": "{count, plural, =1{A family of 1} other{A family of {count}}}",
@@ -876,5 +876,29 @@
         "type": "String"
       }
     }
-  }
+  },
+  "familyHowYourTurn": "Pick a person and type a name you heard. Right: they join your family and you ask again. Wrong: it's their family's turn.",
+  "familyHowWait": "Wait for your turn, and listen to who asks whom!",
+  "secretHelp": "Write any name that fits the category.",
+  "startWithoutYouTitle": "Play without you?",
+  "startWithoutYouBody": "Your own names aren't all in the bowl, so you won't be in this game.",
+  "startWithoutYou": "Start without me",
+  "addMyName": "Add my name",
+  "tableStarts": "{name} starts!",
+  "@tableStarts": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tableAsk": "Ask anyone: “Did you write …?”",
+  "tableRight": "Right? They join your family, and you ask again.",
+  "tableWrong": "Wrong? Now it's their turn to ask.",
+  "tableWin": "The biggest family wins, and so does the last person nobody caught.",
+  "revealConfirmTitle": "Is the game over?",
+  "revealConfirmBody": "Everyone will see all the names.",
+  "revealConfirmNo": "Not yet",
+  "revealConfirmYes": "Yes, show them",
+  "familyHowSecretTurn": "Pick a person and type a name you heard. Right: they join your family in secret. Either way, the next player asks."
 }

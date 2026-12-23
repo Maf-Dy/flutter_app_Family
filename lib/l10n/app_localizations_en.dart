@@ -41,19 +41,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howToPlayStep1 =>
-      'Everyone scans the QR code and secretly writes a name from the category.';
+      'Everyone secretly writes a name that fits the category, on their own phone or on one phone passed around.';
 
   @override
   String get howToPlayStep2 =>
-      'The host reads all the names aloud, once or twice.';
+      'One person reads all the names aloud, once or twice. Remember them!';
 
   @override
   String get howToPlayStep3 =>
-      'Put the phone down. Take turns asking someone \"Did you write …?\" Guess right and they join your family. The last family standing wins.';
+      'Take turns asking anyone: “Did you write …?” Right: they join your family and you ask again. Wrong: it’s their turn to ask.';
 
   @override
   String get howToPlayStep4 =>
-      'Afterwards, tap \"Who wrote what?\" to see them all.';
+      'The biggest family wins, and so does the last person nobody caught. Then see who wrote what!';
 
   @override
   String get gotIt => 'Got it';
@@ -560,7 +560,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeClassicDetail =>
-      'Read the names aloud, then play at the table.';
+      'Read the names aloud, put the phone down, and ask each other face to face.';
 
   @override
   String get modeCelebrity => 'Face-off';
@@ -683,7 +683,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeFamilyDetail =>
-      'The classic game on everyone\'s phone: guess who wrote what, and your family grows.';
+      'Hear the names read aloud, then everyone guesses on their own phone and families grow.';
 
   @override
   String get familyChatSwitch => 'Family chat';
@@ -1390,7 +1390,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get familyErrorUnknownName =>
-      'No name like that is left. Check the spelling.';
+      'Can\'t find that name in play. Try the full name, as it was read out.';
 
   @override
   String get familyNameHint => 'Type the name you remember';
@@ -1419,4 +1419,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String letMeGoHeld(String name) {
     return '$name has the “Let me go!” card';
   }
+
+  @override
+  String get familyHowYourTurn =>
+      'Pick a person and type a name you heard. Right: they join your family and you ask again. Wrong: it\'s their family\'s turn.';
+
+  @override
+  String get familyHowWait =>
+      'Wait for your turn, and listen to who asks whom!';
+
+  @override
+  String get secretHelp => 'Write any name that fits the category.';
+
+  @override
+  String get startWithoutYouTitle => 'Play without you?';
+
+  @override
+  String get startWithoutYouBody =>
+      'Your own names aren\'t all in the bowl, so you won\'t be in this game.';
+
+  @override
+  String get startWithoutYou => 'Start without me';
+
+  @override
+  String get addMyName => 'Add my name';
+
+  @override
+  String tableStarts(String name) {
+    return '$name starts!';
+  }
+
+  @override
+  String get tableAsk => 'Ask anyone: “Did you write …?”';
+
+  @override
+  String get tableRight => 'Right? They join your family, and you ask again.';
+
+  @override
+  String get tableWrong => 'Wrong? Now it\'s their turn to ask.';
+
+  @override
+  String get tableWin =>
+      'The biggest family wins, and so does the last person nobody caught.';
+
+  @override
+  String get revealConfirmTitle => 'Is the game over?';
+
+  @override
+  String get revealConfirmBody => 'Everyone will see all the names.';
+
+  @override
+  String get revealConfirmNo => 'Not yet';
+
+  @override
+  String get revealConfirmYes => 'Yes, show them';
+
+  @override
+  String get familyHowSecretTurn =>
+      'Pick a person and type a name you heard. Right: they join your family in secret. Either way, the next player asks.';
 }

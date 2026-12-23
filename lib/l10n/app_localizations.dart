@@ -155,25 +155,25 @@ abstract class AppLocalizations {
   /// No description provided for @howToPlayStep1.
   ///
   /// In en, this message translates to:
-  /// **'Everyone scans the QR code and secretly writes a name from the category.'**
+  /// **'Everyone secretly writes a name that fits the category, on their own phone or on one phone passed around.'**
   String get howToPlayStep1;
 
   /// No description provided for @howToPlayStep2.
   ///
   /// In en, this message translates to:
-  /// **'The host reads all the names aloud, once or twice.'**
+  /// **'One person reads all the names aloud, once or twice. Remember them!'**
   String get howToPlayStep2;
 
   /// No description provided for @howToPlayStep3.
   ///
   /// In en, this message translates to:
-  /// **'Put the phone down. Take turns asking someone \"Did you write …?\" Guess right and they join your family. The last family standing wins.'**
+  /// **'Take turns asking anyone: “Did you write …?” Right: they join your family and you ask again. Wrong: it’s their turn to ask.'**
   String get howToPlayStep3;
 
   /// No description provided for @howToPlayStep4.
   ///
   /// In en, this message translates to:
-  /// **'Afterwards, tap \"Who wrote what?\" to see them all.'**
+  /// **'The biggest family wins, and so does the last person nobody caught. Then see who wrote what!'**
   String get howToPlayStep4;
 
   /// No description provided for @gotIt.
@@ -1013,7 +1013,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeClassicDetail.
   ///
   /// In en, this message translates to:
-  /// **'Read the names aloud, then play at the table.'**
+  /// **'Read the names aloud, put the phone down, and ask each other face to face.'**
   String get modeClassicDetail;
 
   /// No description provided for @modeCelebrity.
@@ -1217,7 +1217,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeFamilyDetail.
   ///
   /// In en, this message translates to:
-  /// **'The classic game on everyone\'s phone: guess who wrote what, and your family grows.'**
+  /// **'Hear the names read aloud, then everyone guesses on their own phone and families grow.'**
   String get modeFamilyDetail;
 
   /// No description provided for @familyChatSwitch.
@@ -2357,7 +2357,7 @@ abstract class AppLocalizations {
   /// No description provided for @familyErrorUnknownName.
   ///
   /// In en, this message translates to:
-  /// **'No name like that is left. Check the spelling.'**
+  /// **'Can\'t find that name in play. Try the full name, as it was read out.'**
   String get familyErrorUnknownName;
 
   /// No description provided for @familyNameHint.
@@ -2389,6 +2389,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} has the “Let me go!” card'**
   String letMeGoHeld(String name);
+
+  /// No description provided for @familyHowYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a person and type a name you heard. Right: they join your family and you ask again. Wrong: it\'s their family\'s turn.'**
+  String get familyHowYourTurn;
+
+  /// No description provided for @familyHowWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for your turn, and listen to who asks whom!'**
+  String get familyHowWait;
+
+  /// No description provided for @secretHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Write any name that fits the category.'**
+  String get secretHelp;
+
+  /// No description provided for @startWithoutYouTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Play without you?'**
+  String get startWithoutYouTitle;
+
+  /// No description provided for @startWithoutYouBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own names aren\'t all in the bowl, so you won\'t be in this game.'**
+  String get startWithoutYouBody;
+
+  /// No description provided for @startWithoutYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Start without me'**
+  String get startWithoutYou;
+
+  /// No description provided for @addMyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add my name'**
+  String get addMyName;
+
+  /// No description provided for @tableStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} starts!'**
+  String tableStarts(String name);
+
+  /// No description provided for @tableAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask anyone: “Did you write …?”'**
+  String get tableAsk;
+
+  /// No description provided for @tableRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right? They join your family, and you ask again.'**
+  String get tableRight;
+
+  /// No description provided for @tableWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong? Now it\'s their turn to ask.'**
+  String get tableWrong;
+
+  /// No description provided for @tableWin.
+  ///
+  /// In en, this message translates to:
+  /// **'The biggest family wins, and so does the last person nobody caught.'**
+  String get tableWin;
+
+  /// No description provided for @revealConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the game over?'**
+  String get revealConfirmTitle;
+
+  /// No description provided for @revealConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone will see all the names.'**
+  String get revealConfirmBody;
+
+  /// No description provided for @revealConfirmNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get revealConfirmNo;
+
+  /// No description provided for @revealConfirmYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, show them'**
+  String get revealConfirmYes;
+
+  /// No description provided for @familyHowSecretTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a person and type a name you heard. Right: they join your family in secret. Either way, the next player asks.'**
+  String get familyHowSecretTurn;
 }
 
 class _AppLocalizationsDelegate

@@ -189,7 +189,7 @@ void main() {
         await tester.enterText(find.byType(TextField).last, 'سر $name');
         await tapVisible(tester, find.text('ارميهم في الطبق'));
       }
-      await hold(tester, find.text('اضغط كتير عشان نبدأ'), const Duration(milliseconds: 2100));
+      await hold(tester, find.text('دوس مطوّل عشان نبدأ'), const Duration(milliseconds: 2100));
       await tapVisible(tester, find.text('أيوه، يلا نلعب'));
       expect(find.text('ادّي الموبايل للي هيقرا الأسامي'), findsOneWidget);
       expect(tester.takeException(), isNull);

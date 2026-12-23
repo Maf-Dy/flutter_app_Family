@@ -65,7 +65,7 @@ class PassedScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Bowl(width: 140),
+                  const Bowl(width: 140, onColor: true),
                   const SizedBox(height: 16),
                   Text(
                     l10n.passNamesIn(lastName),

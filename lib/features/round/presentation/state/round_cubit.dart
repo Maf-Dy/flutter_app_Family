@@ -12,7 +12,12 @@ part 'round_state.dart';
 class RoundCubit extends Cubit<RoundState> {
   RoundCubit(List<Slip> slips, {Random? random})
     : assert(slips.isNotEmpty, 'A round needs at least one slip'),
-      super(RoundState(slips: List.unmodifiable([...slips]..shuffle(random))));
+      super(
+        RoundState(
+          slips: List.unmodifiable([...slips]..shuffle(random)),
+          starter: slips[(random ?? Random()).nextInt(slips.length)].writerName,
+        ),
+      );
 
   void next() {
     if (!state.isLast) emit(state.copyWith(index: state.index + 1));

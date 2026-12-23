@@ -8,7 +8,10 @@ import '../widgets/paper_slip.dart';
 import '../../../../core/l10n/l10n.dart';
 
 class ReadAloudScreen extends StatelessWidget {
-  const ReadAloudScreen({super.key});
+  const ReadAloudScreen({super.key, this.onDone});
+
+  /// What follows the reading instead of the names on the table.
+  final VoidCallback? onDone;
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +87,10 @@ class ReadAloudScreen extends StatelessWidget {
                   Expanded(
                     flex: 3,
                     child: state.isLast
-                        ? FilledButton(onPressed: cubit.finishReading, child: Text(context.l10n.doneReading))
+                        ? FilledButton(
+                            onPressed: onDone ?? cubit.finishReading,
+                            child: Text(onDone == null ? context.l10n.doneReading : context.l10n.letsPlay),
+                          )
                         : FilledButton(
                             onPressed: () {
                               Haptics.tick();

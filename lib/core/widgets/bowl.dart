@@ -8,12 +8,15 @@ import '../theme/game_colors.dart';
 /// The bowl with slips bobbing gently inside it: the home screen hero, and the
 /// bowl that shakes the names out when reading starts.
 class Bowl extends StatefulWidget {
-  const Bowl({super.key, this.width = 200, this.full = true});
+  const Bowl({super.key, this.width = 200, this.full = true, this.onColor = false});
 
   final double width;
 
   /// Whether slips peek out of the bowl. The reading intro empties it.
   final bool full;
+
+  /// On a coloured background, where the usual purple bowl would vanish: drawn white instead.
+  final bool onColor;
 
   @override
   State<Bowl> createState() => _BowlState();
@@ -45,8 +48,8 @@ class _BowlState extends State<Bowl> with SingleTickerProviderStateMixin {
         size: Size(widget.width, widget.width * 132 / 200),
         painter: _BowlPainter(
           bob: _bob,
-          bowl: Theme.of(context).colorScheme.primary,
-          shine: Theme.of(context).colorScheme.onPrimary,
+          bowl: widget.onColor ? Colors.white : Theme.of(context).colorScheme.primary,
+          shine: widget.onColor ? Colors.black : Theme.of(context).colorScheme.onPrimary,
           colors: context.gameColors,
           full: widget.full,
         ),

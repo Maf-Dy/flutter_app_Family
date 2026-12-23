@@ -249,6 +249,7 @@ class _FamilyViewState extends State<_FamilyView> {
     final over = game.isOver;
     final canAsk = me != null && game.canAsk(me);
     final colors = FamilyColors(widget.args.joinOrder, game);
+    final alone = myHead != null && game.membersOf(myHead).length < 2;
 
     final play = <Widget>[
       if (!over)
@@ -289,8 +290,18 @@ class _FamilyViewState extends State<_FamilyView> {
         const SizedBox(height: 8),
         FamilyMembers(game: game, head: myHead, colors: colors, me: me),
         if (!over && game.twists.letMeGo) ...[const SizedBox(height: 6), LetMeGoChip(game: game, me: me)],
-        if (!over) ...[
+        // Alone in the family there is nobody to suggest to: only the turn matters.
+        if (!over && (canAsk || alone)) ...[
           const SizedBox(height: 14),
+          Text(
+            canAsk ? (game.secret ? l10n.familyHowSecretTurn : l10n.familyHowYourTurn) : l10n.familyHowWait,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ),
+        ],
+        if (!over && (canAsk || !alone)) ...[
+          const SizedBox(height: 10),
           AskCard(
             game: game,
             myHead: myHead,
@@ -310,6 +321,8 @@ class _FamilyViewState extends State<_FamilyView> {
             }),
             onSubmit: () => _submit(ask: canAsk),
           ),
+        ],
+        if (!over && !alone) ...[
           const SizedBox(height: 10),
           IdeasCard(
             game: game,

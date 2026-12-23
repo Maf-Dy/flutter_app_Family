@@ -67,7 +67,10 @@ class _RoundFlowState extends State<_RoundFlow> {
                 key: const ValueKey('stages'),
                 position: stage.index,
                 child: switch (stage) {
-                  RoundStage.reading => const ReadAloudScreen(key: ValueKey(RoundStage.reading)),
+                  RoundStage.reading => ReadAloudScreen(
+                    key: const ValueKey(RoundStage.reading),
+                    onDone: args.readingOnly ? () => Navigator.of(context).pop(GameExit.play) : null,
+                  ),
                   RoundStage.board => const NamesBoardScreen(key: ValueKey(RoundStage.board)),
                   RoundStage.reveal => WhoWroteScreen(
                     key: const ValueKey(RoundStage.reveal),

@@ -41,19 +41,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get howToPlayStep1 =>
-      'كل واحد يعمل سكان للكود ويكتب اسم من الفئة في السر… محدش يبص!';
+      'كل واحد يكتب في السر اسم من الفئة، من موبايله أو من موبايل واحد بيلف عليكم. ومحدش يبص!';
 
   @override
   String get howToPlayStep2 =>
-      'صاحب القعدة يقرا كل الأسامي بصوت عالي، مرة ولا اتنين.';
+      'واحد يقرا كل الأسامي بصوت عالي، مرة ولا اتنين. احفظوها!';
 
   @override
   String get howToPlayStep3 =>
-      'سيبوا الموبايل. كل واحد في دوره يسأل حد: \"إنت اللي كتبت …؟\" لو صح، ينضم لعيلتك. آخر عيلة فاضلة هي اللي تكسب.';
+      'كل واحد في دوره يسأل أي حد: \"إنت اللي كتبت …؟\" لو صح، ينضم لعيلتك وتسأل تاني. لو غلط، الدور عليه هو.';
 
   @override
   String get howToPlayStep4 =>
-      'في الآخر دوس على \"مين كتب إيه؟\" واتفرج على الفضايح.';
+      'أكبر عيلة تكسب، ومعاها آخر واحد محدش عرف يقفشه. وبعدها شوفوا مين كتب إيه!';
 
   @override
   String get gotIt => 'تمام كده';
@@ -565,7 +565,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get modeClassicDetail =>
-      'نقرا الأسامي بصوت عالي، وبعدين نلعب على الترابيزة.';
+      'نقرا الأسامي بصوت عالي، ونسيب الموبايل، ونسأل بعض وش لوش.';
 
   @override
   String get modeCelebrity => 'فريق قصاد فريق';
@@ -689,7 +689,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get modeFamilyDetail =>
-      'اللعبة الأصلية على موبايلات الكل: خمّن مين كتب إيه، وعيلتك تكبر.';
+      'نسمع الأسامي، وبعدين كل واحد يخمّن من موبايله والعيلات تكبر.';
 
   @override
   String get familyChatSwitch => 'دردشة العيلة';
@@ -1063,10 +1063,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get passHoldToStart => 'اضغط كتير عشان نبدأ';
+  String get passHoldToStart => 'دوس مطوّل عشان نبدأ';
 
   @override
-  String get passHoldHint => 'اضغط وسيب صباعك';
+  String get passHoldHint => 'دوس وسيب صباعك شوية';
 
   @override
   String get passEveryoneInTitle => 'كله كتب؟';
@@ -1391,7 +1391,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get familyErrorUnknownName =>
-      'مفيش اسم زي ده لسه في اللعبة. راجع الكتابة.';
+      'مش لاقيين الاسم ده في اللعبة. جرّب الاسم كامل زي ما اتقرا.';
 
   @override
   String get familyNameHint => 'اكتب الاسم اللي فاكره';
@@ -1420,4 +1420,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String letMeGoHeld(String name) {
     return 'الكارت مع $name';
   }
+
+  @override
+  String get familyHowYourTurn =>
+      'اختار شخص واكتب اسم سمعته. لو صح ينضم لعيلتك وتسأل تاني. لو غلط الدور يروح لعيلته.';
+
+  @override
+  String get familyHowWait => 'استنى دورك، وركّز مين بيسأل مين!';
+
+  @override
+  String get secretHelp => 'اكتب أي اسم ينفع في الفئة.';
+
+  @override
+  String get startWithoutYouTitle => 'نلعب من غيرك؟';
+
+  @override
+  String get startWithoutYouBody =>
+      'أساميك لسه مش كلها في الطبق، فمش هتبقى في اللعبة دي.';
+
+  @override
+  String get startWithoutYou => 'ابدأوا من غيري';
+
+  @override
+  String get addMyName => 'هكتب اسمي';
+
+  @override
+  String tableStarts(String name) {
+    return 'نبدأ بـ $name!';
+  }
+
+  @override
+  String get tableAsk => 'اسأل أي حد: \"إنت اللي كتبت …؟\"';
+
+  @override
+  String get tableRight => 'صح؟ ينضم لعيلتك، وتسأل تاني.';
+
+  @override
+  String get tableWrong => 'غلط؟ الدور بقى عليه يسأل.';
+
+  @override
+  String get tableWin => 'أكبر عيلة تكسب، ومعاها آخر واحد محدش قفشه.';
+
+  @override
+  String get revealConfirmTitle => 'اللعبة خلصت؟';
+
+  @override
+  String get revealConfirmBody => 'الكل هيشوف كل الأسامي.';
+
+  @override
+  String get revealConfirmNo => 'لسه';
+
+  @override
+  String get revealConfirmYes => 'أيوه، ورّينا';
+
+  @override
+  String get familyHowSecretTurn =>
+      'اختار شخص واكتب اسم سمعته. لو صح ينضم لعيلتك في السر. وفي كل الأحوال الدور على اللي بعدك.';
 }

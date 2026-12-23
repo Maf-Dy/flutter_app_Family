@@ -38,6 +38,7 @@ String familyBody(JoinStrings s, String Function(String) esc, {required String h
         <div id="mine" class="chips"></div>
         <p class="help" id="cardLine" hidden></p>
       </section>
+      <p class="help" id="how"></p>
       <section class="card stack" id="actCard">
         <div class="field"><label for="who">${esc(s.family['who']!)}</label><select id="who"></select></div>
         <div class="field"><label for="which">${esc(s.family['which']!)}</label><select id="which"></select><input id="whichText" maxlength="60" autocomplete="off" placeholder="${esc(s.family['nameHint']!)}"></div>
@@ -379,8 +380,12 @@ const _script = r'''
     wasMyTurn = !!myTurn;
 
     show($('mineCard'), !!me);
-    show($('actCard'), !!me && !won);
-    show($('ideasCard'), !!me && !won);
+    // Alone in the family there is nobody to suggest to: only the turn matters.
+    var alone = !!me && st.players.filter(function(p){ return p.head === mine; }).length < 2;
+    show($('actCard'), !!me && !won && (st.canAsk || !alone));
+    show($('ideasCard'), !!me && !won && !alone);
+    show($('how'), !!me && !won && (st.canAsk || alone));
+    $('how').textContent = st.canAsk ? (st.secret ? S.howSecretTurn : S.howYourTurn) : S.howWait;
     show($('chatCard'), !!me && st.chatOn);
     if (me) {
       $('mineTitle').textContent = me === mine ? S.yourFamily : t('familyOf', { name: nameOf(mine) });

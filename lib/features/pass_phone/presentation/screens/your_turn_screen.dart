@@ -130,7 +130,7 @@ class _YourTurnScreenState extends State<YourTurnScreen> {
               ),
               const SizedBox(height: 2),
               Text(
-                l10n.passPrivate,
+                '${l10n.secretHelp} ${l10n.passPrivate}',
                 style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 20),
