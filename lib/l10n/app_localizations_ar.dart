@@ -1289,6 +1289,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get soundEffectsDetail => 'طبلة وزغاريط وترومبون حزين';
 
   @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
   String get faceOffSuspense => 'والإجابة هي…';
 
   @override

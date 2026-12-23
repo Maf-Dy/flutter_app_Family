@@ -2,8 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/l10n/l10n.dart';
+import '../../../room/presentation/state/nearby_rooms_cubit.dart';
 import '../../domain/app_settings.dart';
 import '../state/settings_cubit.dart';
+
+/// Google Play asks for the policy inside the app as well as on the store listing.
+/// Keep it the same address as the one in Play Console.
+final privacyPolicyUrl = Uri.parse(
+  'https://doc-hosting.flycricket.io/family-game-privacy-policy/87e6f99b-e87a-4ad6-94e1-be9fcd78775b/privacy',
+);
 
 Future<void> showSettings(BuildContext context) => showModalBottomSheet<void>(
   context: context,
@@ -84,6 +91,12 @@ class _SettingsSheetState extends State<_SettingsSheet> {
                   secondary: const Icon(Icons.volume_up_rounded),
                   title: Text(l10n.soundEffects),
                   subtitle: Text(l10n.soundEffectsDetail),
+                  contentPadding: EdgeInsets.zero,
+                ),
+                ListTile(
+                  leading: const Icon(Icons.privacy_tip_outlined),
+                  title: Text(l10n.privacyPolicy),
+                  onTap: () => context.read<OpenRoomLink>()(privacyPolicyUrl),
                   contentPadding: EdgeInsets.zero,
                 ),
                 const SizedBox(height: 8),
